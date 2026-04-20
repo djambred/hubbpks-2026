@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Capaian — BPKS Sabang</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-primary-fixed-variant": "#1f477b", "inverse-surface": "#2e3038", "on-secondary-fixed-variant": "#00531a",
+          "tertiary-container": "#6e0009", "secondary-fixed-dim": "#66df75", "on-primary-container": "#799dd6",
+          "primary-fixed-dim": "#a7c8ff", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#930010",
+          "on-tertiary-fixed": "#410003", "error-container": "#ffdad6", "tertiary-fixed": "#ffdad6",
+          "primary-container": "#003366", "surface-dim": "#d9d9e3", "surface-container": "#ededf7",
+          "inverse-on-surface": "#f0f0fa", "surface-variant": "#e1e2ec", "on-surface": "#191b22",
+          "surface-container-highest": "#e1e2ec", "surface-bright": "#faf8ff", "on-background": "#191b22",
+          "tertiary": "#460003", "inverse-primary": "#a7c8ff", "primary-fixed": "#d5e3ff",
+          "on-tertiary-container": "#ff6c63", "error": "#ba1a1a", "on-surface-variant": "#43474f",
+          "on-error": "#ffffff", "on-tertiary": "#ffffff", "background": "#faf8ff",
+          "secondary": "#006e25", "secondary-container": "#80f98b", "outline-variant": "#c3c6d1",
+          "surface-container-lowest": "#ffffff", "surface": "#faf8ff", "surface-container-low": "#f2f3fd",
+          "on-error-container": "#93000a", "primary": "#001e40", "secondary-fixed": "#83fc8e",
+          "on-secondary-container": "#007327", "surface-tint": "#3a5f94", "on-primary-fixed": "#001b3c",
+          "outline": "#737780", "on-secondary-fixed": "#002106"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        fontFamily: { headline: ["Inter"], body: ["Inter"], label: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .capaian-track { transition: transform 0.5s ease-in-out; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-surface font-body text-on-surface" x-data="{ lang: 'ID', mobileMenu: false }">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-outline-variant/10">
+  <div class="flex items-center justify-between px-6 lg:px-12 py-4 max-w-[1440px] mx-auto">
+    <a href="/" class="flex items-center gap-3">
+      <img src="https://framerusercontent.com/images/GT61SoLS3ACLwFAecmmLn113rM.png" alt="Logo BPKS Sabang" class="h-9 w-auto" />
+      <span class="text-lg font-extrabold tracking-tight text-primary uppercase">BPKS</span>
+    </a>
+    <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/">Beranda</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/kegiatanutama">Kegiatan Utama</a>
+      <a class="text-primary font-bold" href="/capaian">Capaian</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div x-data="{ open: false }" class="relative hidden sm:block">
+        <button @click="open = !open" class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant hover:text-primary px-2 py-1.5 rounded-lg hover:bg-surface-container transition-colors">
+          <span x-text="lang"></span><span class="material-symbols-outlined text-sm">expand_more</span>
+        </button>
+        <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-1 bg-white rounded-xl shadow-xl border border-outline-variant/20 overflow-hidden min-w-[80px] text-xs">
+          <button @click="lang = 'ID'; open = false" class="block w-full text-left px-3 py-2 hover:bg-surface-container transition-colors">🇮🇩 ID</button>
+          <button @click="lang = 'EN'; open = false" class="block w-full text-left px-3 py-2 hover:bg-surface-container transition-colors">🇬🇧 EN</button>
+        </div>
+      </div>
+      <button @click="mobileMenu = !mobileMenu" class="lg:hidden material-symbols-outlined text-on-surface-variant p-2">menu</button>
+    </div>
+  </div>
+  <div x-show="mobileMenu" x-transition class="lg:hidden bg-white border-t border-outline-variant/10 px-6 py-4 space-y-3 text-sm">
+    <a class="block text-on-surface-variant" href="/">Beranda</a>
+    <a class="block text-on-surface-variant" href="/kegiatanutama">Kegiatan Utama</a>
+    <a class="block text-primary font-bold" href="/capaian">Capaian</a>
+  </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- ===== HERO ===== -->
+<section class="py-20 lg:py-28 bg-primary text-white">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12 text-center">
+    <p class="text-secondary-fixed font-bold text-sm uppercase tracking-widest mb-3">CAPAIAN</p>
+    <h1 class="text-3xl md:text-5xl font-black tracking-tighter mb-6 max-w-3xl mx-auto">Mewujudkan Sasaran Strategis BPKS Melalui Capaian yang Terukur</h1>
+    <p class="text-primary-fixed-dim text-lg max-w-2xl mx-auto leading-relaxed">
+      Capaian IKSS (Indikator Kinerja Sasaran Strategis) menjadi bukti nyata bahwa setiap langkah kami dibangun di atas data, progres, dan nilai keberlanjutan.
+    </p>
+  </div>
+</section>
+
+<!-- ===== CAPAIAN IKSS (Carousel) ===== -->
+<section class="py-20 lg:py-28 bg-surface" x-data="capaianCarousel()">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+      <div>
+        <p class="text-secondary font-bold text-sm uppercase tracking-widest mb-2">CAPAIAN IKSS</p>
+        <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter">Indikator Kinerja Sasaran Strategis</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <button @click="prev()" class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all">
+          <span class="material-symbols-outlined text-lg">chevron_left</span>
+        </button>
+        <button @click="next()" class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all">
+          <span class="material-symbols-outlined text-lg">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-hidden">
+      <div class="flex gap-6 capaian-track" :style="'transform: translateX(-' + (current * (100 / visibleCount)) + '%)'">
+
+        <!-- Capaian I -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm shrink-0">
+          <h3 class="text-xl font-bold text-primary mb-6">Capaian I</h3>
+          <ol class="space-y-5 list-decimal list-inside text-sm text-on-surface">
+            <li>
+              <span class="font-bold">Indeks Kinerja Sabang Strategis (IKSS)</span><br/>
+              <span class="text-on-surface-variant">Meningkat ke skor 78 dari target tahunan 75, menunjukkan percepatan progres lintas sektor.</span>
+            </li>
+            <li>
+              <span class="font-bold">Peningkatan Infrastruktur Pelabuhan</span><br/>
+              <span class="text-on-surface-variant">Kapasitas dermaga meningkat 35% dengan penambahan fasilitas bongkar muat modern.</span>
+            </li>
+            <li>
+              <span class="font-bold">Pertumbuhan Wisatawan</span><br/>
+              <span class="text-on-surface-variant">Kunjungan wisatawan mancanegara naik 22% dibanding periode sebelumnya.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Capaian II -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm shrink-0">
+          <h3 class="text-xl font-bold text-primary mb-6">Capaian II</h3>
+          <ol class="space-y-5 list-decimal list-inside text-sm text-on-surface">
+            <li>
+              <span class="font-bold">Realisasi Investasi Kawasan</span><br/>
+              <span class="text-on-surface-variant">Target investasi tercapai 77,3% senilai Rp 1,2 Triliun dari berbagai sektor unggulan.</span>
+            </li>
+            <li>
+              <span class="font-bold">Modernisasi Cold Storage</span><br/>
+              <span class="text-on-surface-variant">Fasilitas penyimpanan ikan berkapasitas 500 ton beroperasi penuh mendukung ekspor.</span>
+            </li>
+            <li>
+              <span class="font-bold">Sertifikasi Eco-Tourism</span><br/>
+              <span class="text-on-surface-variant">3 destinasi wisata mendapatkan sertifikasi ramah lingkungan internasional.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Capaian III -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm shrink-0">
+          <h3 class="text-xl font-bold text-primary mb-6">Capaian III</h3>
+          <ol class="space-y-5 list-decimal list-inside text-sm text-on-surface">
+            <li>
+              <span class="font-bold">Volume Jasa Kepelabuhanan</span><br/>
+              <span class="text-on-surface-variant">Peningkatan 230% volume layanan jasa kepelabuhanan dengan realisasi 276 dari target 120.</span>
+            </li>
+            <li>
+              <span class="font-bold">Pemanfaatan Aset BMN</span><br/>
+              <span class="text-on-surface-variant">Optimalisasi pemanfaatan aset Barang Milik Negara mencapai 42,11% dari 95 aset potensial.</span>
+            </li>
+            <li>
+              <span class="font-bold">Pengembangan SDM Lokal</span><br/>
+              <span class="text-on-surface-variant">Pelatihan vokasi maritim untuk 1.200 tenaga kerja lokal di kawasan Sabang.</span>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TABEL TARGET VS REALISASI ===== -->
+<section class="py-20 lg:py-28 bg-surface-container-low">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter mb-3">Tabel: Target vs Realisasi IKSS</h2>
+      <p class="text-on-surface-variant max-w-xl mx-auto">Perbandingan target dan capaian aktual berdasarkan indikator kinerja strategis.</p>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 shadow-sm overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-primary text-on-primary">
+            <th class="px-6 py-4 text-left font-bold">Indikator</th>
+            <th class="px-6 py-4 text-center font-bold">Target</th>
+            <th class="px-6 py-4 text-center font-bold">Realisasi</th>
+            <th class="px-6 py-4 text-center font-bold">Capaian (%)</th>
+            <th class="px-6 py-4 text-center font-bold">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/10">
+          <tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-6 py-4 font-medium text-on-surface">Indeks Kinerja Sabang Strategis</td>
+            <td class="px-6 py-4 text-center text-on-surface-variant">75</td>
+            <td class="px-6 py-4 text-center font-bold text-primary">78</td>
+            <td class="px-6 py-4 text-center font-bold text-secondary">104%</td>
+            <td class="px-6 py-4 text-center"><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">Tercapai</span></td>
+          </tr>
+          <tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-6 py-4 font-medium text-on-surface">Realisasi Investasi</td>
+            <td class="px-6 py-4 text-center text-on-surface-variant">Rp 1,55 T</td>
+            <td class="px-6 py-4 text-center font-bold text-primary">Rp 1,2 T</td>
+            <td class="px-6 py-4 text-center font-bold text-on-surface-variant">77,3%</td>
+            <td class="px-6 py-4 text-center"><span class="bg-primary-fixed text-primary px-3 py-1 rounded-full text-xs font-bold">Progres</span></td>
+          </tr>
+          <tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-6 py-4 font-medium text-on-surface">Jasa Kepelabuhanan</td>
+            <td class="px-6 py-4 text-center text-on-surface-variant">120 layanan</td>
+            <td class="px-6 py-4 text-center font-bold text-primary">276 layanan</td>
+            <td class="px-6 py-4 text-center font-bold text-secondary">230%</td>
+            <td class="px-6 py-4 text-center"><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">Tercapai</span></td>
+          </tr>
+          <tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-6 py-4 font-medium text-on-surface">Pemanfaatan Aset BMN</td>
+            <td class="px-6 py-4 text-center text-on-surface-variant">50%</td>
+            <td class="px-6 py-4 text-center font-bold text-primary">42,11%</td>
+            <td class="px-6 py-4 text-center font-bold text-on-surface-variant">84,2%</td>
+            <td class="px-6 py-4 text-center"><span class="bg-primary-fixed text-primary px-3 py-1 rounded-full text-xs font-bold">Progres</span></td>
+          </tr>
+          <tr class="hover:bg-surface-container-low transition-colors">
+            <td class="px-6 py-4 font-medium text-on-surface">Kunjungan Wisatawan</td>
+            <td class="px-6 py-4 text-center text-on-surface-variant">300.000</td>
+            <td class="px-6 py-4 text-center font-bold text-primary">366.000</td>
+            <td class="px-6 py-4 text-center font-bold text-secondary">122%</td>
+            <td class="px-6 py-4 text-center"><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">Tercapai</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-primary text-white">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 px-6 lg:px-12 py-16 max-w-[1440px] mx-auto text-sm leading-relaxed">
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Instansi</h5>
+      <ul class="space-y-3"><li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="https://bpks.go.id/about">Tentang Kami</a></li></ul>
+      <p class="text-primary-fixed-dim mt-6 text-xs leading-relaxed">Jalan Panglima Polem, Nomor 1<br/>Kuta Bawah Barat, Sukakarya<br/>Sabang – 23512</p>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kegiatan Utama</h5>
+      <ul class="space-y-3">
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ptks">PTKS</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/pks">PKS</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ppbk">PPBK</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Statistik</h5>
+      <ul class="space-y-3">
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/investasi">Investasi</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-pelabuhan">Jasa Kepelabuhanan</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-aset">Jasa Pemanfaatan Aset BMN</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kontak Kami</h5>
+      <div class="space-y-3 text-primary-fixed-dim">
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">mail</span> info@bpks.go.id</p>
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">call</span> +62 652 22144</p>
+      </div>
+    </div>
+  </div>
+  <div class="px-6 lg:px-12 py-5 border-t border-white/10 text-center text-primary-fixed-dim text-xs"><p>&copy; 2026 BPKS Sabang. Seluruh Hak Cipta Dilindungi.</p></div>
+</footer>
+
+<script>
+function capaianCarousel() {
+  return {
+    current: 0, total: 3,
+    get visibleCount() { return window.innerWidth >= 768 ? 2 : 1; },
+    get maxIndex() { return Math.max(0, this.total - this.visibleCount); },
+    next() { this.current = this.current < this.maxIndex ? this.current + 1 : 0; },
+    prev() { this.current = this.current > 0 ? this.current - 1 : this.maxIndex; }
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kegiatan Utama — BPKS Sabang</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-primary-fixed-variant": "#1f477b",
+          "inverse-surface": "#2e3038",
+          "on-secondary-fixed-variant": "#00531a",
+          "tertiary-container": "#6e0009",
+          "secondary-fixed-dim": "#66df75",
+          "on-primary-container": "#799dd6",
+          "primary-fixed-dim": "#a7c8ff",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed-variant": "#930010",
+          "on-tertiary-fixed": "#410003",
+          "error-container": "#ffdad6",
+          "tertiary-fixed": "#ffdad6",
+          "primary-container": "#003366",
+          "surface-dim": "#d9d9e3",
+          "surface-container": "#ededf7",
+          "inverse-on-surface": "#f0f0fa",
+          "surface-variant": "#e1e2ec",
+          "on-surface": "#191b22",
+          "surface-container-highest": "#e1e2ec",
+          "surface-bright": "#faf8ff",
+          "on-background": "#191b22",
+          "tertiary": "#460003",
+          "inverse-primary": "#a7c8ff",
+          "primary-fixed": "#d5e3ff",
+          "on-tertiary-container": "#ff6c63",
+          "error": "#ba1a1a",
+          "on-surface-variant": "#43474f",
+          "on-error": "#ffffff",
+          "on-tertiary": "#ffffff",
+          "background": "#faf8ff",
+          "secondary": "#006e25",
+          "secondary-container": "#80f98b",
+          "outline-variant": "#c3c6d1",
+          "surface-container-lowest": "#ffffff",
+          "surface": "#faf8ff",
+          "surface-container-low": "#f2f3fd",
+          "on-error-container": "#93000a",
+          "primary": "#001e40",
+          "secondary-fixed": "#83fc8e",
+          "on-secondary-container": "#007327",
+          "surface-tint": "#3a5f94",
+          "on-primary-fixed": "#001b3c",
+          "outline": "#737780",
+          "on-secondary-fixed": "#002106"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        fontFamily: { headline: ["Inter"], body: ["Inter"], label: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  @keyframes growBar { from { width: 0%; } }
+  .animate-bar { animation: growBar 1.2s ease-out forwards; }
+  .carousel-track { transition: transform 0.5s ease-in-out; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-surface font-body text-on-surface" x-data="{ lang: 'ID', mobileMenu: false }">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-outline-variant/10">
+  <div class="flex items-center justify-between px-6 lg:px-12 py-4 max-w-[1440px] mx-auto">
+    <a href="/" class="flex items-center gap-3">
+      <img src="https://framerusercontent.com/images/GT61SoLS3ACLwFAecmmLn113rM.png" alt="Logo BPKS Sabang" class="h-9 w-auto" />
+      <span class="text-lg font-extrabold tracking-tight text-primary uppercase">BPKS</span>
+    </a>
+    <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/">Beranda</a>
+      <a class="text-primary font-bold" href="/kegiatanutama">Kegiatan Utama</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/capaian">Capaian</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div x-data="{ open: false }" class="relative hidden sm:block">
+        <button @click="open = !open" class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant hover:text-primary px-2 py-1.5 rounded-lg hover:bg-surface-container transition-colors">
+          <span x-text="lang"></span>
+          <span class="material-symbols-outlined text-sm">expand_more</span>
+        </button>
+        <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-1 bg-white rounded-xl shadow-xl border border-outline-variant/20 overflow-hidden min-w-[80px] text-xs">
+          <button @click="lang = 'ID'; open = false" class="block w-full text-left px-3 py-2 hover:bg-surface-container transition-colors">🇮🇩 ID</button>
+          <button @click="lang = 'EN'; open = false" class="block w-full text-left px-3 py-2 hover:bg-surface-container transition-colors">🇬🇧 EN</button>
+        </div>
+      </div>
+      <button @click="mobileMenu = !mobileMenu" class="lg:hidden material-symbols-outlined text-on-surface-variant p-2">menu</button>
+    </div>
+  </div>
+  <div x-show="mobileMenu" x-transition class="lg:hidden bg-white border-t border-outline-variant/10 px-6 py-4 space-y-3 text-sm">
+    <a class="block text-on-surface-variant" href="/">Beranda</a>
+    <a class="block text-primary font-bold" href="/kegiatanutama">Kegiatan Utama</a>
+    <a class="block text-on-surface-variant" href="/capaian">Capaian</a>
+  </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- ===== HERO ===== -->
+<section class="py-20 lg:py-28 bg-surface">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12 text-center">
+    <p class="text-secondary font-bold text-sm uppercase tracking-widest mb-3">Kegiatan Utama</p>
+    <h1 class="text-3xl md:text-5xl font-black text-primary tracking-tighter mb-6 max-w-3xl mx-auto">Tiga Pilar Utama Menuju Peningkatan Ekonomi dan Infrastruktur Kawasan</h1>
+    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto leading-relaxed">
+      Kami mengembangkan tiga proyek strategis yang saling terintegrasi. Melalui kolaborasi dengan berbagai pihak, program ini dirancang untuk menciptakan dampak ekonomi nyata, menarik investor, dan mendorong pertumbuhan yang inklusif.
+    </p>
+  </div>
+</section>
+
+<!-- ===== TIGA PILAR CARDS ===== -->
+<section class="py-16 bg-surface-container-low">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- PTKS -->
+      <a href="/ptks" class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+        <div class="relative h-56 overflow-hidden">
+          <img alt="Pariwisata Sabang" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJOVQzTgTEL7EXAGMzIh-wFlTGu_ZQ9dLvZ562LOewoFXhSfsm8lFqjOYOxWctAJt8RyhVLi2LNxEKHfgE7RhC9_YRXg0jb46gomTsQG-dRV7uExJOjz94jECzmy9ilO5cj9N5on6AGv84q-eEIU0kCHaCAKaw2N_GUWcKh2W64lDiJyqFExn5Dxd2d8jGsVFTQjDhwmW9_gF5yZeug15QjKistrkhL-6FyD4cZf32Mg-Tsr3W9RXGHcqbTz2u3Z0gn2G2F558O8E"/>
+        </div>
+        <div class="p-6">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-3">beach_access</span>
+          <h3 class="text-lg font-bold text-primary mb-2">Pengembangan Pariwisata Terintegrasi di Kawasan Sabang</h3>
+          <p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Pengembangan destinasi wisata kelas dunia dengan fokus pada konservasi terumbu karang dan resort ramah lingkungan.</p>
+          <span class="inline-flex items-center gap-1 text-secondary font-semibold text-sm group-hover:underline">Selengkapnya <span class="material-symbols-outlined text-base">chevron_right</span></span>
+        </div>
+      </a>
+
+      <!-- PKS -->
+      <a href="/pks" class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+        <div class="relative h-56 overflow-hidden">
+          <img alt="Kepelabuhanan Sabang" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdpDvtBo3CSaDCPlnjTBIRDbH6s7Ikf9UfSm49cGPDNjoGmH2vCOlPzKSvDI59HHrtzuarjQzc39Ri2spFlNEc_a5Bug29lVh2t2ILcZ-ORa4F3hYJJpOHQVwUDXvLTIwM-j5542r8txqqdlxdu4A_OGggUUjGhes3UJFbMfG8fOATRVit6ihP9LagJGWXHC_i3QK4YLZFDMEQerQtlnP2znWQd9isALx8J3-275FK5lA8IVNahDjQI_pvrAgajt_M3-1WZpRJDWY"/>
+        </div>
+        <div class="p-6">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-3">directions_boat</span>
+          <h3 class="text-lg font-bold text-primary mb-2">Pengembangan Kepelabuhanan di Kawasan Sabang</h3>
+          <p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Transformasi Teluk Sabang menjadi pusat logistik internasional yang menghubungkan rute pelayaran Selat Malaka.</p>
+          <span class="inline-flex items-center gap-1 text-secondary font-semibold text-sm group-hover:underline">Selengkapnya <span class="material-symbols-outlined text-base">chevron_right</span></span>
+        </div>
+      </a>
+
+      <!-- PPBK -->
+      <a href="/ppbk" class="group bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1">
+        <div class="relative h-56 overflow-hidden">
+          <img alt="Perikanan Sabang" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBImZ1cUlna1eSRCktwCAiPe2kPYRMtMY51cBXGBjbiaUD0Viv8ss5EHoJJ1x_4OKWgecmpfn7PkwYnvxqD_EhjkymUfc7zqAsjpns4NZLRSe-wuPCRlhWfvreDKxp1aSt14QWkHt3Sc6yxZ22FbZjLmoDTM2YqTxfiiXG2x_Q3gIqnhpq-ESHVrD-TkPRxZpQeGF0FEmAxMRDF7hnD2jOrOEWVhMHjGqqmEGngtQBZelXjhOQb42cHv_6zKqMdG62AXusJ2P943zE"/>
+        </div>
+        <div class="p-6">
+          <span class="material-symbols-outlined text-secondary text-2xl mb-3">set_meal</span>
+          <h3 class="text-lg font-bold text-primary mb-2">Pengembangan Pelabuhan Perikanan dan Budidaya Kelautan di Kawasan Sabang</h3>
+          <p class="text-on-surface-variant text-sm mb-4 line-clamp-2">Modernisasi industri perikanan melalui Integrated Cold Storage dan tata kelola nelayan lokal.</p>
+          <span class="inline-flex items-center gap-1 text-secondary font-semibold text-sm group-hover:underline">Selengkapnya <span class="material-symbols-outlined text-base">chevron_right</span></span>
+        </div>
+      </a>
+
+    </div>
+    <p class="text-on-surface-variant text-center mt-10">Tiga proyek utama saat ini meliputi pengembangan pariwisata, pelabuhan umum, serta pelabuhan perikanan dan budidaya.</p>
+  </div>
+</section>
+
+<!-- ===== PROGRESS NYATA (Carousel) ===== -->
+<section class="py-20 lg:py-28 bg-surface" x-data="progressCarousel()">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+      <div>
+        <p class="text-secondary font-bold text-sm uppercase tracking-widest mb-2">Progress Nyata</p>
+        <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter">Status Proyek Terkini</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <button @click="prev()" class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all">
+          <span class="material-symbols-outlined text-lg">chevron_left</span>
+        </button>
+        <button @click="next()" class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-all">
+          <span class="material-symbols-outlined text-lg">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="overflow-hidden">
+      <div class="flex gap-6 carousel-track" :style="'transform: translateX(-' + (current * cardWidth) + '%)'">
+
+        <!-- Project 1 -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm shrink-0">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">Progres 60%</span>
+          </div>
+          <h4 class="text-lg font-bold text-primary mb-2">Terminal Cruise: Yacht Club & Yacht Repairing Service</h4>
+          <p class="text-on-surface-variant text-sm mb-4">Pembangunan Jetty & Fasilitas Docking untuk mendukung pariwisata bahari kelas internasional.</p>
+          <div class="w-full bg-surface-container rounded-full h-2.5">
+            <div class="bg-secondary h-2.5 rounded-full animate-bar" style="width: 60%"></div>
+          </div>
+          <span class="text-xs text-on-surface-variant mt-2 block">Status: Pembangunan Jetty & Fasilitas Docking</span>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm shrink-0">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="bg-primary-fixed text-primary px-3 py-1 rounded-full text-xs font-bold">Segera Dimulai</span>
+          </div>
+          <h4 class="text-lg font-bold text-primary mb-2">Pelabuhan Perikanan Tangkap Pulo Aceh</h4>
+          <p class="text-on-surface-variant text-sm mb-4">TCT - Pengembangan Budidaya Lobster dan Rumput Laut untuk meningkatkan nilai tambah komoditas lokal.</p>
+          <div class="w-full bg-surface-container rounded-full h-2.5">
+            <div class="bg-outline h-2.5 rounded-full animate-bar" style="width: 10%"></div>
+          </div>
+          <span class="text-xs text-on-surface-variant mt-2 block">Status: Dalam tahap perencanaan teknis</span>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="min-w-full md:min-w-[calc(50%-12px)] lg:min-w-[calc(33.333%-16px)] bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm shrink-0">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="bg-primary-fixed text-primary px-3 py-1 rounded-full text-xs font-bold">Segera Dimulai</span>
+          </div>
+          <h4 class="text-lg font-bold text-primary mb-2">Marina Lhok Weng</h4>
+          <p class="text-on-surface-variant text-sm mb-4">Finalisasi dokumen proyek untuk eksekusi tahap awal pengembangan marina modern.</p>
+          <div class="w-full bg-surface-container rounded-full h-2.5">
+            <div class="bg-outline h-2.5 rounded-full animate-bar" style="width: 5%"></div>
+          </div>
+          <span class="text-xs text-on-surface-variant mt-2 block">Status: Finalisasi dokumen proyek</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAPAIAN TERKINI ===== -->
+<section class="py-20 lg:py-28 bg-surface-container-low">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12 text-center">
+    <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter mb-6">Capaian Terkini</h2>
+    <p class="text-on-surface-variant max-w-xl mx-auto mb-10">Selama periode berjalan, pengembangan Kawasan Sabang menunjukkan progres yang nyata dan terukur.</p>
+    <a href="/capaian" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm hover:bg-primary-container transition-all">
+      Lihat Selengkapnya <span class="material-symbols-outlined text-base">arrow_forward</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== PETA JALAN RENSTRA ===== -->
+<section class="py-20 lg:py-28 bg-surface">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter mb-3">Peta Jalan dan Pentahapan Renstra BPKS</h2>
+      <p class="text-on-surface-variant">Tahun 2025 – 2029</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <div class="absolute top-6 left-0 right-0 h-1 bg-surface-container rounded-full hidden md:block"></div>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 relative z-10 text-on-primary font-bold text-sm">2025</div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/10 shadow-sm">
+            <p class="text-sm text-on-surface-variant">Fondasi & Perencanaan — Penyiapan regulasi, studi kelayakan, dan sinkronisasi lintas sektor.</p>
+          </div>
+        </div>
+
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-4 relative z-10 text-on-primary font-bold text-sm">2026</div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/10 shadow-sm">
+            <p class="text-sm text-on-surface-variant">Pembangunan Tahap I — Eksekusi proyek prioritas: jetty, cold storage, infrastruktur dasar.</p>
+          </div>
+        </div>
+
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-4 relative z-10 text-on-primary font-bold text-sm">2027</div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/10 shadow-sm">
+            <p class="text-sm text-on-surface-variant">Pembangunan Tahap II — Perluasan terminal, pengembangan marina, dan zona wisata terintegrasi.</p>
+          </div>
+        </div>
+
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mx-auto mb-4 relative z-10 text-on-primary font-bold text-sm">2028</div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/10 shadow-sm">
+            <p class="text-sm text-on-surface-variant">Operasionalisasi — Pengoperasian fasilitas, uji coba layanan, dan onboarding investor.</p>
+          </div>
+        </div>
+
+        <div class="relative text-center">
+          <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4 relative z-10 text-on-secondary font-bold text-sm">2029</div>
+          <div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/10 shadow-sm">
+            <p class="text-sm text-on-surface-variant">Evaluasi & Penguatan — Review capaian, optimalisasi aset, dan persiapan Renstra berikutnya.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-primary text-white">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 px-6 lg:px-12 py-16 max-w-[1440px] mx-auto text-sm leading-relaxed">
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Instansi</h5>
+      <ul class="space-y-3"><li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="https://bpks.go.id/about">Tentang Kami</a></li></ul>
+      <p class="text-primary-fixed-dim mt-6 text-xs leading-relaxed">Jalan Panglima Polem, Nomor 1<br/>Kuta Bawah Barat, Sukakarya<br/>Sabang – 23512</p>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kegiatan Utama</h5>
+      <ul class="space-y-3">
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ptks">Pengembangan Pariwisata Terintegrasi Di Kawasan Sabang (PTKS)</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/pks">Pengembangan Kepelabuhanan Di Kawasan Sabang (PKS)</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ppbk">Pengembangan Pelabuhan Perikanan dan Budidaya Kelautan Di Kawasan Sabang (PPBK)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Statistik</h5>
+      <ul class="space-y-3">
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/investasi">Investasi</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-pelabuhan">Jasa Kepelabuhanan</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-aset">Jasa Pemanfaatan Aset BMN</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kontak Kami</h5>
+      <div class="space-y-3 text-primary-fixed-dim">
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">mail</span> info@bpks.go.id</p>
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">call</span> +62 652 22144</p>
+      </div>
+    </div>
+  </div>
+  <div class="px-6 lg:px-12 py-5 border-t border-white/10 text-center text-primary-fixed-dim text-xs">
+    <p>&copy; 2026 BPKS Sabang. Seluruh Hak Cipta Dilindungi.</p>
+  </div>
+</footer>
+
+<script>
+function progressCarousel() {
+  return {
+    current: 0,
+    total: 3,
+    get cardWidth() {
+      if (window.innerWidth >= 1024) return 33.333;
+      if (window.innerWidth >= 768) return 50;
+      return 100;
+    },
+    get maxIndex() {
+      const visible = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      return Math.max(0, this.total - visible);
+    },
+    next() { this.current = this.current < this.maxIndex ? this.current + 1 : 0; },
+    prev() { this.current = this.current > 0 ? this.current - 1 : this.maxIndex; }
+  }
+}
+</script>
+
+</body>
+</html>

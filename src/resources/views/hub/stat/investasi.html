@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Statistik Investasi — BPKS Sabang</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-primary-fixed-variant": "#1f477b", "inverse-surface": "#2e3038", "on-secondary-fixed-variant": "#00531a",
+          "tertiary-container": "#6e0009", "secondary-fixed-dim": "#66df75", "on-primary-container": "#799dd6",
+          "primary-fixed-dim": "#a7c8ff", "on-primary": "#ffffff", "primary-container": "#003366",
+          "surface-dim": "#d9d9e3", "surface-container": "#ededf7", "surface-variant": "#e1e2ec",
+          "on-surface": "#191b22", "surface-container-highest": "#e1e2ec", "surface-bright": "#faf8ff",
+          "on-background": "#191b22", "primary-fixed": "#d5e3ff", "error": "#ba1a1a",
+          "on-surface-variant": "#43474f", "on-error": "#ffffff", "background": "#faf8ff",
+          "secondary": "#006e25", "secondary-container": "#80f98b", "outline-variant": "#c3c6d1",
+          "surface-container-lowest": "#ffffff", "surface": "#faf8ff", "surface-container-low": "#f2f3fd",
+          "primary": "#001e40", "secondary-fixed": "#83fc8e", "on-secondary-container": "#007327",
+          "surface-tint": "#3a5f94", "outline": "#737780", "on-secondary-fixed": "#002106",
+          "inverse-primary": "#a7c8ff", "on-primary-fixed": "#001b3c", "on-error-container": "#93000a",
+          "tertiary": "#460003", "on-tertiary": "#ffffff"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        fontFamily: { headline: ["Inter"], body: ["Inter"], label: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .donut-ring { transition: stroke-dashoffset 1s ease-out; }
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-surface font-body text-on-surface" x-data="investasiPage()">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-outline-variant/10">
+  <div class="flex items-center justify-between px-6 lg:px-12 py-4 max-w-[1440px] mx-auto">
+    <a href="/" class="flex items-center gap-3">
+      <img src="https://framerusercontent.com/images/GT61SoLS3ACLwFAecmmLn113rM.png" alt="Logo BPKS Sabang" class="h-9 w-auto" />
+      <span class="text-lg font-extrabold tracking-tight text-primary uppercase">BPKS</span>
+    </a>
+    <div class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/">Beranda</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/kegiatanutama">Kegiatan Utama</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="/capaian">Capaian</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button @click="mobileMenu = !mobileMenu" class="lg:hidden material-symbols-outlined text-on-surface-variant p-2">menu</button>
+    </div>
+  </div>
+  <div x-show="mobileMenu" x-transition class="lg:hidden bg-white border-t border-outline-variant/10 px-6 py-4 space-y-3 text-sm">
+    <a class="block text-on-surface-variant" href="/">Beranda</a>
+    <a class="block text-on-surface-variant" href="/kegiatanutama">Kegiatan Utama</a>
+    <a class="block text-on-surface-variant" href="/capaian">Capaian</a>
+  </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- ===== HERO ===== -->
+<section class="py-20 lg:py-28 bg-primary text-white">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <p class="text-secondary-fixed font-bold text-sm uppercase tracking-widest mb-3">INVESTASI</p>
+    <h1 class="text-3xl md:text-5xl font-black tracking-tighter mb-6 max-w-3xl">Sabang bukan hanya titik paling barat Indonesia — tapi juga gerbang peluang baru di kawasan strategis</h1>
+    <p class="text-primary-fixed-dim text-lg max-w-2xl leading-relaxed">
+      Melalui data investasi yang terbuka dan terus diperbarui, Sabang menunjukkan kesiapannya membuka peluang kolaborasi dan pertumbuhan jangka panjang.
+    </p>
+  </div>
+</section>
+
+<!-- ===== YEAR TABS + DETAIL ===== -->
+<section class="py-20 lg:py-28 bg-surface">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-black text-primary tracking-tighter mb-4">Data Realisasi Investasi</h2>
+    </div>
+
+    <!-- Year Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <template x-for="year in years" :key="year">
+        <button @click="activeYear = year"
+          class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all"
+          :class="activeYear === year ? 'bg-primary text-on-primary shadow-lg' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-highest'">
+          <span x-text="year"></span>
+        </button>
+      </template>
+    </div>
+
+    <!-- Year Content -->
+    <div class="bg-surface-container-lowest rounded-2xl p-8 lg:p-12 border border-outline-variant/10 shadow-sm mb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <div class="bg-primary-fixed rounded-xl p-6 text-center">
+          <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-widest mb-2">Target</p>
+          <p class="text-2xl font-black text-primary" x-text="data[activeYear].target"></p>
+        </div>
+        <div class="bg-secondary-container rounded-xl p-6 text-center">
+          <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-widest mb-2">Realisasi</p>
+          <p class="text-2xl font-black text-on-secondary-container" x-text="data[activeYear].realisasi"></p>
+        </div>
+        <div class="bg-surface-container rounded-xl p-6 text-center">
+          <p class="text-xs text-on-surface-variant font-semibold uppercase tracking-widest mb-2">Capaian</p>
+          <p class="text-2xl font-black text-secondary" x-text="data[activeYear].capaian"></p>
+        </div>
+      </div>
+      <p class="text-on-surface-variant leading-relaxed" x-text="data[activeYear].desc"></p>
+    </div>
+
+    <!-- Charts Placeholder -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm text-center">
+        <h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Chart 1</h4>
+        <div class="h-48 bg-surface-container rounded-xl flex items-center justify-center text-on-surface-variant text-sm">Grafik Target vs Realisasi</div>
+      </div>
+      <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm text-center">
+        <h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Chart 2</h4>
+        <div class="h-48 bg-surface-container rounded-xl flex items-center justify-center text-on-surface-variant text-sm">Tren Investasi Tahunan</div>
+      </div>
+      <div class="bg-surface-container-lowest rounded-2xl p-8 border border-outline-variant/10 shadow-sm text-center">
+        <h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Chart 3</h4>
+        <div class="h-48 bg-surface-container rounded-xl flex items-center justify-center text-on-surface-variant text-sm">Perbandingan Sektor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DISTRIBUSI REALISASI INVESTASI ===== -->
+<section class="py-20 lg:py-28 bg-surface-container-low">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+    <div class="text-center mb-12">
+      <p class="text-secondary font-bold text-sm uppercase tracking-widest mb-2">Jejak Investasi Kami</p>
+      <h2 class="text-3xl md:text-4xl font-black text-primary tracking-tighter">Distribusi Realisasi Investasi</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">set_meal</span></div>
+          <span class="text-2xl font-black text-primary">34,9%</span>
+        </div>
+        <h4 class="text-lg font-bold text-on-surface mb-2">Perikanan</h4>
+        <p class="text-on-surface-variant text-sm">Difokuskan untuk pengembangan budidaya perikanan, modernisasi pelabuhan perikanan, serta hilirisasi produk hasil laut guna meningkatkan nilai tambah dan ekspor.</p>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">directions_boat</span></div>
+          <span class="text-2xl font-black text-primary">23,3%</span>
+        </div>
+        <h4 class="text-lg font-bold text-on-surface mb-2">Transportasi Laut</h4>
+        <p class="text-on-surface-variant text-sm">Investasi difokuskan pada penguatan infrastruktur pelabuhan dan layanan kapal, membuka jalur logistik baru antar pulau serta memperlancar aktivitas ekspor-impor.</p>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">construction</span></div>
+          <span class="text-2xl font-black text-primary">18,6%</span>
+        </div>
+        <h4 class="text-lg font-bold text-on-surface mb-2">Infrastruktur dan Konstruksi</h4>
+        <p class="text-on-surface-variant text-sm">Mendukung pembangunan jalan akses, fasilitas umum, serta kawasan ekonomi baru sebagai pondasi pertumbuhan investasi jangka panjang.</p>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">bolt</span></div>
+          <span class="text-2xl font-black text-primary">14%</span>
+        </div>
+        <h4 class="text-lg font-bold text-on-surface mb-2">Energi &amp; Sumber Daya Alam</h4>
+        <p class="text-on-surface-variant text-sm">Fokus pada energi terbarukan, efisiensi tambang, dan pengelolaan sumber daya alam berkelanjutan yang mendukung kemandirian energi nasional.</p>
+      </div>
+
+      <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-primary">beach_access</span></div>
+          <span class="text-2xl font-black text-primary">9,3%</span>
+        </div>
+        <h4 class="text-lg font-bold text-on-surface mb-2">Pariwisata</h4>
+        <p class="text-on-surface-variant text-sm">Investasi diarahkan ke pengembangan kawasan wisata unggulan, fasilitas pendukung, serta promosi destinasi untuk menarik wisatawan domestik dan mancanegara.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-primary text-white">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 px-6 lg:px-12 py-16 max-w-[1440px] mx-auto text-sm leading-relaxed">
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Instansi</h5>
+      <ul class="space-y-3"><li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="https://bpks.go.id/about">Tentang Kami</a></li></ul>
+      <p class="text-primary-fixed-dim mt-6 text-xs leading-relaxed">Jalan Panglima Polem, Nomor 1<br/>Kuta Bawah Barat, Sukakarya<br/>Sabang – 23512</p>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kegiatan Utama</h5>
+      <ul class="space-y-3">
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ptks">PTKS</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/pks">PKS</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/ppbk">PPBK</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Statistik</h5>
+      <ul class="space-y-3">
+        <li><a class="text-white font-bold" href="/stat/investasi">Investasi</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-pelabuhan">Jasa Kepelabuhanan</a></li>
+        <li><a class="text-primary-fixed-dim hover:text-white transition-colors" href="/stat/jasa-aset">Jasa Pemanfaatan Aset BMN</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="font-bold text-white mb-5 uppercase tracking-widest text-xs">Kontak Kami</h5>
+      <div class="space-y-3 text-primary-fixed-dim">
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">mail</span> info@bpks.go.id</p>
+        <p class="flex items-center gap-2"><span class="material-symbols-outlined text-base">call</span> +62 652 22144</p>
+      </div>
+    </div>
+  </div>
+  <div class="px-6 lg:px-12 py-5 border-t border-white/10 text-center text-primary-fixed-dim text-xs"><p>&copy; 2026 BPKS Sabang. Seluruh Hak Cipta Dilindungi.</p></div>
+</footer>
+
+<script>
+function investasiPage() {
+  return {
+    mobileMenu: false,
+    activeYear: 2024,
+    years: [2020, 2021, 2022, 2023, 2024, 2025],
+    data: {
+      2020: {
+        target: 'Rp 185.945.000',
+        realisasi: 'Rp 13.168.000.000',
+        capaian: '337,22%',
+        desc: 'Pada tahun 2020, target peningkatan nilai investasi ditetapkan sebesar Rp 185.945.000. Namun, realisasi investasi yang berhasil dicapai justru melampaui ekspektasi, yaitu sebesar Rp 13.168.000.000. Capaian ini mencerminkan adanya peningkatan minat investor dan keberhasilan strategi promosi dan fasilitasi investasi yang dilakukan selama tahun tersebut.'
+      },
+      2021: {
+        target: 'Rp 500.000.000',
+        realisasi: 'Rp 2.850.000.000',
+        capaian: '570%',
+        desc: 'Tahun 2021 menunjukkan tren positif dengan realisasi investasi mencapai 570% dari target, menandakan kepercayaan investor yang terus tumbuh terhadap kawasan Sabang.'
+      },
+      2022: {
+        target: 'Rp 750.000.000',
+        realisasi: 'Rp 4.200.000.000',
+        capaian: '560%',
+        desc: 'Tahun 2022 mempertahankan momentum pertumbuhan dengan realisasi investasi yang konsisten melampaui target, didorong oleh sektor perikanan dan infrastruktur.'
+      },
+      2023: {
+        target: 'Rp 1.000.000.000',
+        realisasi: 'Rp 8.500.000.000',
+        capaian: '850%',
+        desc: 'Pencapaian tertinggi tercatat pada 2023 dengan realisasi 850% dari target, terutama dari sektor transportasi laut dan energi terbarukan.'
+      },
+      2024: {
+        target: 'Rp 1.550.000.000.000',
+        realisasi: 'Rp 1.200.000.000.000',
+        capaian: '77,3%',
+        desc: 'Tahun 2024 dengan target ambisius Rp 1,55 Triliun berhasil merealisasikan Rp 1,2 Triliun atau 77,3%. Pencapaian ini menunjukkan skala investasi yang berkembang pesat.'
+      },
+      2025: {
+        target: 'Rp 2.000.000.000.000',
+        realisasi: 'Dalam progres',
+        capaian: 'Berjalan',
+        desc: 'Tahun 2025 menargetkan Rp 2 Triliun dengan fokus pada sektor pariwisata terintegrasi dan logistik pelabuhan bebas.'
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>
